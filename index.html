@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能报账系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">智能报账系统</h1>
+                <p class="subtitle">高效管理您的每一笔开支</p>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-total">💰</div>
+                    <div class="stat-content">
+                        <p class="stat-label">总支出</p>
+                        <p class="stat-value" id="totalAmount">¥0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-count">📊</div>
+                    <div class="stat-content">
+                        <p class="stat-label">记录数</p>
+                        <p class="stat-value" id="totalCount">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-avg">📈</div>
+                    <div class="stat-content">
+                        <p class="stat-label">平均支出</p>
+                        <p class="stat-value" id="avgAmount">¥0.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <div class="form-card">
+                    <h2 class="form-title">添加报账记录</h2>
+                    <form id="expenseForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">日期</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">类别</label>
+                                <select id="category" required>
+                                    <option value="">请选择类别</option>
+                                    <option value="餐饮">餐饮</option>
+                                    <option value="交通">交通</option>
+                                    <option value="住宿">住宿</option>
+                                    <option value="办公">办公用品</option>
+                                    <option value="通讯">通讯</option>
+                                    <option value="娱乐">娱乐</option>
+                                    <option value="医疗">医疗</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">描述</label>
+                            <input type="text" id="description" placeholder="请输入报账描述" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="amount">金额 (元)</label>
+                            <input type="number" id="amount" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span class="btn-text">添加记录</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="list-section">
+                <div class="list-header">
+                    <h2 class="list-title">报账记录</h2>
+                    <button class="btn btn-secondary" id="clearAllBtn">清空所有</button>
+                </div>
+                <div class="expenses-list" id="expensesList">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p class="empty-text">暂无报账记录，点击上方添加第一条</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 智能报账系统 - 让财务管理更简单</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑记录</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editDate">日期</label>
+                    <input type="date" id="editDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editCategory">类别</label>
+                    <select id="editCategory" required>
+                        <option value="餐饮">餐饮</option>
+                        <option value="交通">交通</option>
+                        <option value="住宿">住宿</option>
+                        <option value="办公">办公用品</option>
+                        <option value="通讯">通讯</option>
+                        <option value="娱乐">娱乐</option>
+                        <option value="医疗">医疗</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editDescription">描述</label>
+                    <input type="text" id="editDescription" required>
+                </div>
+                <div class="form-group">
+                    <label for="editAmount">金额 (元)</label>
+                    <input type="number" id="editAmount" step="0.01" min="0" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
